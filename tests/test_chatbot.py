@@ -70,10 +70,22 @@ def test_table_extraction_cleans_rows_and_sends_exact_fields():
         seen["schema"] = schema
         return {"rows": [{"quote": " Be yourself. ", "author": "Oscar Wilde"}, {"quote": "", "author": ""}]}, "fake"
 
-    rows = extract_rows("https://q.example/", "some page text", fields, complete=fake_complete)
+    rows = extract_rows("https://q.example/", "“Be yourself.” by Oscar Wilde", fields, complete=fake_complete)
     assert rows == [{"Quote": "Be yourself.", "author": "Oscar Wilde"}]
     item = seen["schema"]["properties"]["rows"]["items"]
     assert item["required"] == ["quote", "author"] and item["additionalProperties"] is False
+
+
+def test_extracted_values_that_are_not_on_the_page_are_emptied_and_reported():
+    from extract import extract_rows, parse_fields
+
+    def model(messages, schema, name):
+        return {"rows": [{"product": "Blue Mug", "price": "$12.00"}, {"product": "RED MUG", "price": "$99"}, {"product": "Green Mug", "price": ""}]}, "fake"
+
+    missing = []
+    rows = extract_rows("https://shop.example/", "Blue mug  $12.00\nRed mug, price on request", parse_fields("product, price"), complete=model, missing=missing)
+    assert rows == [{"product": "Blue Mug", "price": "$12.00"}, {"product": "RED MUG", "price": ""}]
+    assert missing == [("price", "$99"), ("product", "Green Mug")]
 
 
 def _tiny_pdf(text: str) -> bytes:

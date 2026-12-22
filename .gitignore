@@ -8,3 +8,6 @@ __pycache__/
 *.pid
 *.log
 *.key
+briefs.json
+!examples/briefs.json
+eval/results/*.raw

@@ -100,7 +100,7 @@ def start_scrape(url: str | None = None):
     if url:
         st.session_state.url_box = url  # an example button also fills the box
     st.session_state.pending = (st.session_state.get("url_box") or "", st.session_state.get("max_pages", 12))
-    st.session_state.open_tab = None
+    st.session_state.open_tab = "Chat"
 
 
 def start_extract_example():
@@ -157,7 +157,7 @@ def load_site(raw: str, n: int) -> None:
             st.warning(scraper.MESSAGES["no_text"])
         return  # keep the site that was loaded before
     st.session_state.update(pages=report["pages"], site=report["start_url"], site_label=urlparse(report["start_url"]).netloc,
-                            site_notes=report["warnings"], chat=[], extracted=None, open_tab=None)
+                            site_notes=report["warnings"], chat=[], extracted=None)
 
 
 def answer_question(index: Index, site: str, source: str, question: str) -> dict:
@@ -235,7 +235,7 @@ with st.expander("Or chat with your PDFs instead"):
             st.warning(p)
         if got:
             st.session_state.update(pages=[vars(p) for p in got], site="", site_label=f"{len(pdfs)} PDF file{'s' * (len(pdfs) != 1)}",
-                                    site_notes=problems, chat=[], extracted=None, open_tab=None)
+                                    site_notes=problems, chat=[], extracted=None, open_tab="Chat")
 
 if "pending" in st.session_state:
     load_site(*st.session_state.pop("pending"))
@@ -252,7 +252,8 @@ else:
     st.markdown(f'<div class="site-line">{len(pages)} pages · {sum(p.words for p in pages):,} words · {len(index.passages)} passages from <b>{site}</b></div>', unsafe_allow_html=True)
     for note in st.session_state.get("site_notes") or []:
         st.caption(note)
-    chat_tab, extract_tab, data_tab = st.tabs(["Chat", "Extract a table", f"Scraped data ({len(pages)} pages)"], default=st.session_state.get("open_tab") or "Chat")
+    # keyed, so the open tab stays open after a rerun and the examples can choose it
+    chat_tab, extract_tab, data_tab = st.tabs(["Chat", "Extract a table", "Scraped data"], key="open_tab", on_change="rerun")
 
     with chat_tab:
         if not ai_available():

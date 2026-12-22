@@ -1,0 +1,221 @@
+[
+ {
+  "company": "Ooni",
+  "website": "www.ooni.com",
+  "status": "ok",
+  "skip_reason": null,
+  "used_browser": [],
+  "pages": [
+   "https://ooni.com/",
+   "https://ooni.com/pages/about-us"
+  ],
+  "facts": [
+   {
+    "category": "sells",
+    "fact": "Halo Pro Spiral Mixer, a product designed to bring professional dough mixing into the home kitchen.",
+    "sentence": "In addition to award-winning ovens, Ooni has entered a new product category with the Halo Pro Spiral Mixer, designed to bring professional dough mixing into the home kitchen.",
+    "url": "https://ooni.com/pages/about-us",
+    "reworded": false
+   },
+   {
+    "category": "notable",
+    "fact": "Ooni launched the world's first portable pizza oven in 2012, creating the category.",
+    "sentence": "Ooni revolutionized the outdoor cooking landscape in 2012 by launching the world’s first portable pizza oven, creating the category and turning a generation of pizza eaters into pizza makers across the globe.",
+    "url": "https://ooni.com/pages/about-us",
+    "reworded": false
+   },
+   {
+    "category": "notable",
+    "fact": "Ooni has a 275-plus-strong multi-national team.",
+    "sentence": "We have a 275-plus-strong multi-national team who are busy designing, selling, branding, internet-ing, events-ing, supporting, marketing, welding, shipping, financing, photographing and dancing (probably) to make magic happen.",
+    "url": "https://ooni.com/pages/about-us",
+    "reworded": false
+   },
+   {
+    "category": "sells",
+    "fact": "Pizza Ovens: Outdoor, Gas & Electric",
+    "sentence": "Pizza Ovens: Outdoor, Gas & Electric | Save 20% | Ooni US — Ooni USA",
+    "url": "https://ooni.com/",
+    "reworded": true
+   },
+   {
+    "category": "sells",
+    "fact": "Ooni also offers a full range of must-have accessories.",
+    "sentence": "Ooni also offers a full range of must-have accessories.",
+    "url": "https://ooni.com/pages/about-us",
+    "reworded": true
+   },
+   {
+    "category": "sells_to",
+    "fact": "Reaching temperatures up to 950˚F, twice the temperature of a home oven, for Neapolitan-style pizza.",
+    "sentence": "Ready to cook in 25 minutes or less and reaching temperatures up to 950˚F, twice the temperature of a home oven, Ooni delivers the intense heat needed for incredible Neapolitan-style pizza.",
+    "url": "https://ooni.com/pages/about-us",
+    "reworded": true
+   },
+   {
+    "category": "notable",
+    "fact": "Over 3 million ovens sold globally.",
+    "sentence": "1 pizza oven brand with over 3 million ovens sold globally and over 92,000 five-star reviews.",
+    "url": "https://ooni.com/pages/about-us",
+    "reworded": true
+   }
+  ],
+  "dropped": [
+   {
+    "category": "notable",
+    "fact": "Ooni offers an Upgrade Program giving 20% off a new oven or mixer for existing owners.",
+    "reason": "word 'existing' not in the sentence",
+    "sentence": "Get 20% off a new oven or mixer through the Ooni Upgrade Program."
+   }
+  ],
+  "input_tokens": 4104,
+  "output_tokens": 1510,
+  "cost_usd": 0.001576
+ },
+ {
+  "company": "Bellroy",
+  "website": "bellroy.com",
+  "status": "ok",
+  "skip_reason": null,
+  "used_browser": [],
+  "pages": [
+   "https://bellroy.com/",
+   "https://bellroy.com/about-us"
+  ],
+  "facts": [
+   {
+    "category": "sells",
+    "fact": "Sells wallets, bags, phone cases and more.",
+    "sentence": "Bellroy | Considered Carry Goods: Wallets, Bags, Phone Cases & More",
+    "url": "https://bellroy.com/",
+    "reworded": false
+   },
+   {
+    "category": "sells",
+    "fact": "Sells Laneway Totes for city striding.",
+    "sentence": "Laneway Totes for city striding",
+    "url": "https://bellroy.com/",
+    "reworded": false
+   },
+   {
+    "category": "sells",
+    "fact": "Sells the Lite Tech Kit for sorted cables.",
+    "sentence": "Lite Tech Kit for sorted cables",
+    "url": "https://bellroy.com/",
+    "reworded": false
+   },
+   {
+    "category": "notable",
+    "fact": "Began around a kitchen table in 2010.",
+    "sentence": "An Australian-based brand from Bells Beach and Fitzroy, which began around a kitchen table in 2010.",
+    "url": "https://bellroy.com/about-us",
+    "reworded": false
+   },
+   {
+    "category": "notable",
+    "fact": "Designed in Australia.",
+    "sentence": "Designed in Australia",
+    "url": "https://bellroy.com/",
+    "reworded": false
+   },
+   {
+    "category": "notable",
+    "fact": "B Corp since 2015.",
+    "sentence": "B Corp since 2015",
+    "url": "https://bellroy.com/",
+    "reworded": false
+   },
+   {
+    "category": "notable",
+    "fact": "Primary fabrics are made from recycled sources like plastic bottles.",
+    "sentence": "Our primary fabrics are made from recycled sources like plastic bottles.",
+    "url": "https://bellroy.com/",
+    "reworded": false
+   },
+   {
+    "category": "notable",
+    "fact": "Uses leather from gold-rated LWG tanneries.",
+    "sentence": "We use leather from gold-rated LWG tanneries.",
+    "url": "https://bellroy.com/",
+    "reworded": false
+   }
+  ],
+  "dropped": [],
+  "input_tokens": 2011,
+  "output_tokens": 1264,
+  "cost_usd": 0.001034
+ },
+ {
+  "company": "Death Wish Coffee",
+  "website": "www.deathwishcoffee.com",
+  "status": "ok",
+  "skip_reason": null,
+  "used_browser": [],
+  "pages": [
+   "https://www.deathwishcoffee.com/",
+   "https://www.deathwishcoffee.com/pages/about"
+  ],
+  "facts": [
+   {
+    "category": "sells",
+    "fact": "Sells single-serve pods, including Dark Roast Single-Serve Pods.",
+    "sentence": "Dark Roast Single-Serve Pods",
+    "url": "https://www.deathwishcoffee.com/",
+    "reworded": false
+   },
+   {
+    "category": "sells",
+    "fact": "Sells coffee merch: mugs, shirts, hoodies, and accessories.",
+    "sentence": "Coffee Merch: Mugs, Shirts, Hoodies, and Accessories",
+    "url": "https://www.deathwishcoffee.com/",
+    "reworded": false
+   },
+   {
+    "category": "sells",
+    "fact": "Sources USDA Organic and Fair Trade Certified arabica and robusta coffee beans for its everyday coffee roasts.",
+    "sentence": "We source USDA Organic and Fair Trade Certified™ arabica and robusta coffee beans from India, Peru, and other countries throughout South and Central America for our everyday coffee roasts.",
+    "url": "https://www.deathwishcoffee.com/pages/about",
+    "reworded": false
+   },
+   {
+    "category": "notable",
+    "fact": "Founded in 2012 in Saratoga Springs, New York.",
+    "sentence": "Founded in 2012 in Saratoga Springs, New York, Death Wish Coffee is made up of a passionate team that's always looking at fresh ways to provide bold, smooth cups of coffee to our people.",
+    "url": "https://www.deathwishcoffee.com/pages/about",
+    "reworded": false
+   },
+   {
+    "category": "notable",
+    "fact": "Became the smallest company to run a commercial during Super Bowl 50 after winning the Intuit Small Business Big Game Competition.",
+    "sentence": "We became the smallest company to run a commercial during Super Bowl 50 after winning the Intuit Small Business Big Game Competition.",
+    "url": "https://www.deathwishcoffee.com/pages/about",
+    "reworded": false
+   },
+   {
+    "category": "notable",
+    "fact": "Developed an instant freeze-dried blend with NASA Food Labs to fuel astronauts on the International Space Station.",
+    "sentence": "With the help of NASA Food Labs, Death Wish Coffee developed an instant freeze-dried blend of our coffee to fuel astronauts on the International Space Station.",
+    "url": "https://www.deathwishcoffee.com/pages/about",
+    "reworded": false
+   },
+   {
+    "category": "sells",
+    "fact": "Has harnessed robusta since 2012.",
+    "sentence": "Death Wish Coffee has harnessed robusta's magical powers since 2012, before other coffee companies caught on to its resistance to climate change and ability to brew a bold cup.",
+    "url": "https://www.deathwishcoffee.com/pages/about",
+    "reworded": true
+   },
+   {
+    "category": "notable",
+    "fact": "Added Medium Roast & Espresso Roast to its everyday lineup and introduced flavors of Gingerdead and Blue and Buried.",
+    "sentence": "Expanded beyond our original Dark Roast, adding Medium Roast & Espresso Roast to our everyday lineup and introducing flavors of Gingerdead and Blue and Buried.",
+    "url": "https://www.deathwishcoffee.com/pages/about",
+    "reworded": true
+   }
+  ],
+  "dropped": [],
+  "input_tokens": 3653,
+  "output_tokens": 1930,
+  "cost_usd": 0.001695
+ }
+]

@@ -12,7 +12,7 @@ An AI model reads websites here, and code checks what it says. Three tools share
 
 **Try it:** https://slimanechanchoul.com/chatbot/ or the [Streamlit app](https://slimaneoptic-chatbot.streamlit.app) (it may take a minute to wake).
 
-![Website chatbot](docs/screenshot.png)
+![A sourced answer in the chat](docs/screenshot.png)
 
 ## Results
 

@@ -10,7 +10,7 @@ An AI model reads websites here, and code checks what it says. Three tools share
 | **Table** (`app.py`) | One row per item with the fields you name, as CSV or JSON | A value that isn't written on the page is left empty |
 | **Company briefs** (`sitebriefs/`) | What a company sells, to whom, and what's new | Every fact comes with its sentence and URL, or it is dropped |
 
-**Try it:** https://slimanechanchoul.com/chatbot/ or the [Streamlit app](https://slimaneoptic-chatbot.streamlit.app) (it may take a minute to wake).
+**Try it:** https://slimanechanchoul.com/ask/ or the [Streamlit app](https://slimaneoptic-chatbot.streamlit.app) (it may take a minute to wake).
 
 ![A sourced answer in the chat](docs/screenshot.png)
 

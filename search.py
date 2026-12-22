@@ -311,6 +311,23 @@ def _sentences(text: str) -> list[str]:
     return out
 
 
+_SHORT_LINE = 40  # a line this short without a sentence end is a piece of an item: a name, a price, a label
+_SHORT_RUN = 6    # how many of them in a row still belong to the item
+
+
+def _reach(sents: list[str], i: int, step: int, context: int) -> int:
+    """How far the context of sentence i goes in one direction. Short lines come free, so the name two lines under a
+    quote, or the price under a product, stays with it."""
+    j, full, short = i, 0, 0
+    while full < context and 0 <= j + step < len(sents):
+        j += step
+        if len(sents[j]) <= _SHORT_LINE and sents[j][-1] not in ".!?؟。" and short < _SHORT_RUN:
+            short += 1
+        else:
+            full += 1
+    return j
+
+
 def trim_passage(p: Passage, query: str, max_chars: int = 600, context: int = 1) -> Passage:
     """Keep the sentences holding the query's content words plus `context` sentences each side, joined with
     " … ", cut to max_chars on a word boundary. Same url/title. Returns p unchanged when nothing matches."""
@@ -326,8 +343,11 @@ def trim_passage(p: Passage, query: str, max_chars: int = 600, context: int = 1)
     if not found:
         return p
 
-    def build(ctx: int) -> str:
-        keep = sorted({j for i in found for j in range(max(0, i - ctx), min(len(sents), i + ctx + 1))})
+    def build(ctx: int, items: bool = False) -> str:
+        if items:
+            keep = sorted({j for i in found for j in range(_reach(sents, i, -1, ctx), _reach(sents, i, 1, ctx) + 1)})
+        else:
+            keep = sorted({j for i in found for j in range(max(0, i - ctx), min(len(sents), i + ctx + 1))})
         groups: list[list[str]] = []
         last = None
         for j in keep:
@@ -338,7 +358,9 @@ def trim_passage(p: Passage, query: str, max_chars: int = 600, context: int = 1)
             last = j
         return " … ".join(" ".join(g) for g in groups)
 
-    text = build(context)
+    text = build(context, items=True)
+    if len(text) > max_chars:
+        text = build(context)
     if len(text) > max_chars and context > 0:  # too long: matched sentences first, drop the context
         text = build(0)
     if len(text) > max_chars and len(found) > 1:

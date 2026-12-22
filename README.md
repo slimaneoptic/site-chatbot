@@ -19,11 +19,12 @@ An AI model reads websites here, and code checks what it says. Three tools share
 | Test | Result |
 |---|---|
 | Chat: 26 questions on saved pages (follow-ups, Arabic and French, and questions the site can't answer) | **26 of 26** correct, up from 21 in the first version, at 39% lower model cost |
+| Chat: 8 questions on a list page ("who said...?") | **8 of 8** correct, up from 5 before items were kept together |
 | Briefs: 22 public store sites, homepage and about page | **18 briefs**, 4 sites skipped (2 refused, 1 browser error, 1 almost empty) |
 | Briefs: 104 facts kept, each read next to its sentence | **103 fully backed**, 1 reads more into its sentence than it says |
 | Briefs: speed and cost with Claude Haiku | 49 seconds and $0.04 for all 22 sites |
 
-Chat results are from October 13, 2026 ([before](eval/results/baseline.json), [after](eval/results/current.json)), briefs from December 22, 2026.
+The 26 questions ran on October 13, 2026 ([before](eval/results/baseline.json), [after](eval/results/current.json)), the list page (with Claude Haiku) and the briefs on December 22, 2026.
 
 ## Company briefs
 

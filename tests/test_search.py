@@ -180,6 +180,13 @@ def test_trim_passage_keeps_matching_sentences_with_context():
     assert out.text == "Our returns policy gives you 30 days. … Gift cards never expire."
 
 
+def test_trim_keeps_a_list_item_together():
+    items = [("I found ten thousand ways that fail.”", "Ann Lee"), ("Strength shows in a hot kettle.”", "Bo Diaz"), ("Every night follows a long day.”", "Cy Marsh")]
+    text = "\n".join(f"“{q}\nby\n{name}\n(about)\nTags:\nlife" for q, name in items * 3)
+    out = trim_passage(Passage("u", "t", text), "Whose quote mentions a kettle?", max_chars=2000).text
+    assert "hot kettle.” by Bo Diaz" in out and len(out) < len(text)
+
+
 def test_trim_passage_cuts_long_text_on_a_word_boundary():
     p = Passage("u", "t", "We ship parcels with a tracked carrier every weekday and every weekend too. " * 20)
     out = trim_passage(p, "tracked parcels", max_chars=200)
